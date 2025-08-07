@@ -37,7 +37,7 @@ export const STRETCHING_TOTAL_CATEGORY: ICategoryIconBoxType<
     img: 'https://mymovester-product.s3.ap-northeast-2.amazonaws.com/icons/category_upperBody.PNG',
   },
   {
-    name: '목/가슴/어께',
+    name: '목/가슴/어깨',
     id: 'NECK',
     img: 'https://mymovester-product.s3.ap-northeast-2.amazonaws.com/icons/category_neck.png',
   },
@@ -80,7 +80,7 @@ export const STRETCHING_MAIN_CATEGORY: IComboBoxType<StretchingMainCategoryType>
   ];
 
 export const UPPER_BODY_CATEGORY: IComboBoxType<StretchingSubCategoryType>[] = [
-  { name: '목/가슴/어께', id: 'NECK' },
+  { name: '목/가슴/어깨', id: 'NECK' },
   { name: '팔/손/손목', id: 'ARM' },
   { name: '등/몸통', id: 'BACK' },
 ];
