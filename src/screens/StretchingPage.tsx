@@ -8,6 +8,9 @@ import {
   ActivityIndicator,
   Pressable,
 } from 'react-native';
+import { useNavigation } from '@react-navigation/native';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../App';
 import { apiFetchGetStretchings } from '../apis/stretching.api';
 import { StretchingItem } from '../types/model/stretching';
 import DetailThumbnailItem from './DetailThumbnailItem';
@@ -23,6 +26,7 @@ const PAGE_SIZE = 10;
 export type labeItemType = { label: string; labelId: string };
 
 export default function StretchingPage() {
+  const navigation = useNavigation<StackNavigationProp<RootStackParamList>>();
   const labelItems = [
     { label: '타겟 부위', labelId: 'sections' },
     { label: '효과', labelId: 'effects' },
@@ -74,8 +78,7 @@ export default function StretchingPage() {
     <DetailThumbnailItem
       stretchingItem={item}
       onPress={(id) => {
-        console.log('상세로 이동할 ID:', id);
-        // TODO: React Navigation 연결 예정
+        navigation.navigate('StretchingDetail', { id });
       }}
     />
   );
@@ -88,7 +91,7 @@ export default function StretchingPage() {
     const isSection = selectedCategoryButtonItem.labelId === 'sections';
     return (
       <StretchingCategoryMenu
-        key={`category-item-id-${categoryItem.id}`}
+        // key={`category-item-id-${categoryItem.id}`}
         menuItem={categoryItem}
         isSelected={
           isSection
@@ -161,7 +164,7 @@ export default function StretchingPage() {
         <FlatList
           data={stretchings}
           renderItem={renderItem}
-          keyExtractor={(item) => item.id.toString()}
+          keyExtractor={(item) => `stretching-${item.id}`}
           numColumns={2}
           columnWrapperStyle={styles.row}
           onEndReached={handleLoadMore}

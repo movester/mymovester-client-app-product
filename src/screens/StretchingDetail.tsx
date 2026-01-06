@@ -10,18 +10,17 @@ import {
   Image,
 } from 'react-native';
 import { useRoute, RouteProp, useNavigation } from '@react-navigation/native';
-// import { debounce } from 'lodash';
-// import { apiFetchStretchingDetail } from '../apis/stretching.api';
-// import { useLikeStretching, useDislikeStretching } from '../hooks/useLikeApis';
+import { StackNavigationProp } from '@react-navigation/stack';
+import { RootStackParamList } from '../../App';
 import { STRETCHING_MAIN_CATEGORY_TEXT, STRETCHING_EFFECT_TEXT } from '../constants/text';
-import { RootStackParamList } from '../../App'; // Stack param 타입 위치에 따라 경로 조정
 import { apiFetchStretchingDetail } from '../apis/stretching.api';
 
-type StretchingDetailRouteProp = RouteProp<RootStackParamList, 'StretchingDetail'>;
+type StretchingDetailScreenNavigationProp = StackNavigationProp<RootStackParamList, 'StretchingDetail'>;
+type StretchingDetailScreenRouteProp = RouteProp<RootStackParamList, 'StretchingDetail'>;
 
 export default function StretchingDetailScreen() {
-  const route = useRoute<StretchingDetailRouteProp>();
-  const navigation = useNavigation();
+  const route = useRoute<StretchingDetailScreenRouteProp>();
+  const navigation = useNavigation<StretchingDetailScreenNavigationProp>();
   const { id } = route.params;
 
   const [data, setData] = useState<any>(null);
@@ -76,6 +75,7 @@ export default function StretchingDetailScreen() {
   }, [id]);
 
   useEffect(() => {
+    console.log('?????????');
     fetchDetail();
   }, [fetchDetail]);
 
