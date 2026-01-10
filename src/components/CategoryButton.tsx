@@ -1,10 +1,7 @@
 import React from 'react';
-import { Pressable } from 'react-native';
-// import { Box, Typography } from 'movester-design-system';
-import { colors } from '../constants/style'; // 웹과 동일한 컬러셋
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { colors } from '../constants/style';
 import { labeItemType } from '../screens/StretchingPage';
-// import Box from 'movester-design-system/dist/lib/Box';
-// import Typography from 'movester-design-system/dist/lib/Typography';
 
 interface Props {
   labelItems: labeItemType[];
@@ -12,39 +9,77 @@ interface Props {
   setSelectedItem: (item: labeItemType) => void;
 }
 
+/**
+ * 카테고리 버튼
+ * @param labelItems 카테고리 버튼 라벨 아이템
+ * @param selectedItem 선택된 카테고리 버튼 아이템
+ * @param setSelectedItem 선택된 카테고리 버튼 아이템 설정
+ * @returns 카테고리 버튼
+ */
 export default function CategoryButton({ labelItems, selectedItem, setSelectedItem }: Props) {
   return (
-    <Box
-      display="flex"
-      flexDirection="row"
-      gap={8}
-      borderRadius={8}
-      overflow="hidden"
-      backgroundColor={colors.g000}
-      border={`1px solid ${colors.g000}`}
-    >
-      {labelItems.map((item) => {
-        const isSelected = selectedItem.labelId === item.labelId;
-        return (
-          <Pressable key={item.labelId} onPress={() => setSelectedItem(item)}>
-            <Box
-              width={120}
-              height={36}
-              display="flex"
-              alignItems="center"
-              justifyContent="center"
-              backgroundColor={isSelected ? colors.softPrimaryColor : colors.f000}
+    <View style={styles.container}>
+      <View style={styles.buttonGroup}>
+        {labelItems.map((item) => {
+          const isSelected = selectedItem.labelId === item.labelId;
+          return (
+            <Pressable
+              key={`category-button-${item.labelId}`}
+              onPress={() => setSelectedItem(item)}
+              style={[
+                styles.button,
+                isSelected && styles.selectedButton,
+              ]}
             >
-              <Typography
-                variants="body2"
-                color={isSelected ? colors.f000 : colors.vividPrimaryColor}
+              <Text
+                style={[
+                  styles.buttonText,
+                  isSelected && styles.selectedButtonText,
+                ]}
               >
                 {item.label}
-              </Typography>
-            </Box>
-          </Pressable>
-        );
-      })}
-    </Box>
+              </Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </View>
   );
 }
+
+const styles = StyleSheet.create({
+  container: {
+    width: '100%',
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 16,
+  },
+  buttonGroup: {
+    flexDirection: 'row',
+    backgroundColor: colors.f000,
+    borderRadius: 8,
+    overflow: 'hidden',
+    gap: 8,
+    padding: 4,
+  },
+  button: {
+    flex: 1,
+    height: 40,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: 6,
+    paddingHorizontal: 16,
+  },
+  selectedButton: {
+    backgroundColor: colors.softPrimaryColor,
+  },
+  buttonText: {
+    fontSize: 14,
+    fontWeight: '500',
+    color: colors.vividPrimaryColor,
+  },
+  selectedButtonText: {
+    color: colors.f000,
+  },
+});
